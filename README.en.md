@@ -65,3 +65,7 @@ They need no internet and no key. Pinecone is simulated.
 - Scanned PDFs need OCR first.
 - The minimum similarity (0.25 with OpenAI) is a starting point. Tune it by running the evaluation on your own documents.
 - Users are not separated: anyone with access to the app can query every indexed document.
+
+## License
+
+[MIT](LICENSE): you may use, modify and distribute the code as long as you keep the copyright notice.

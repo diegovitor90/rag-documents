@@ -67,3 +67,7 @@ Rodam sem internet e sem chave. O Pinecone é simulado.
 - PDF escaneado precisa de OCR antes.
 - A similaridade mínima (0,25 com a OpenAI) é um ponto de partida. Ajuste com a avaliação nos seus documentos.
 - Não há separação por usuário: quem acessa o aplicativo consulta todos os documentos indexados.
+
+## Licença
+
+[MIT](LICENSE): você pode usar, modificar e distribuir o código, desde que mantenha o aviso de autoria.
