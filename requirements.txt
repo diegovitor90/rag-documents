@@ -1,0 +1,6 @@
+openai~=3.76
+chromadb~=1.5
+pinecone~=11.1
+pypdf~=7.4
+streamlit~=1.69
+python-dotenv~=1.2
