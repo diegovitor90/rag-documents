@@ -1,6 +1,7 @@
 """Testes sem rede: vetores léxicos, Chroma em memória e um Pinecone simulado."""
 
 import uuid
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -9,7 +10,10 @@ from avaliacao.avaliar import avaliar
 from rag.bancos import BancoChroma, BancoPinecone
 from rag.documentos import dividir_texto, preparar
 from rag.embeddings import EmbeddingsLexicos
-from rag.pipeline import RAG, SEM_RESPOSTA
+from rag.idiomas import TEXTOS, ErroUsuario
+from rag.pipeline import RAG, gerador_demonstracao, gerador_openai
+
+SEM_RESPOSTA = TEXTOS["pt"]["sem_resposta"]
 
 
 class IndiceFalso:
@@ -53,7 +57,7 @@ def banco(request):
 
 
 def criar(banco, saida="ok [1]"):
-    return RAG(EmbeddingsLexicos(), banco, lambda pergunta, resultados: saida)
+    return RAG(EmbeddingsLexicos(), banco, lambda pergunta, resultados, idioma: saida)
 
 
 def escrever(pasta, nome, texto):
@@ -130,3 +134,31 @@ def test_qualidade_minima_da_busca():
     resultado = avaliar(EmbeddingsLexicos())
     assert resultado["acerto_top_3"] >= 0.8
     assert resultado["recusas_corretas"] == "1/1"
+
+
+def test_idiomas_tem_os_mesmos_textos():
+    assert TEXTOS["pt"].keys() == TEXTOS["en"].keys()
+    assert ErroUsuario("formato", nome=".exe").texto("en") == "Unsupported format: .exe"
+
+
+def test_exemplo_e_respostas_em_ingles(banco):
+    rag = RAG(EmbeddingsLexicos(), banco, gerador_demonstracao)
+    rag.indexar(Path("exemplos/en/workshop_manual.md"))
+    resposta = rag.perguntar("How long is the warranty?", "en")
+    assert resposta.texto.startswith("(demo mode") and "90-day warranty" in resposta.texto
+    assert rag.perguntar("capital of Mongolia", "en").texto == TEXTOS["en"]["sem_resposta"]
+
+
+def test_modelo_recebe_instrucoes_no_idioma(tmp_path, banco):
+    pedidos = []
+
+    def criar_resposta(**pedido):
+        pedidos.append(pedido)
+        return SimpleNamespace(output_text="100 [1]")
+
+    cliente = SimpleNamespace(responses=SimpleNamespace(create=criar_resposta))
+    rag = RAG(EmbeddingsLexicos(), banco, gerador_openai(cliente))
+    rag.indexar(escrever(tmp_path, "a.txt", "price 100"))
+    rag.perguntar("price", "en")
+    assert "Answer in English" in pedidos[0]["instructions"]
+    assert TEXTOS["en"]["sem_resposta"] in pedidos[0]["instructions"]

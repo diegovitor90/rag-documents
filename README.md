@@ -1,5 +1,7 @@
 # Converse com seus documentos (RAG)
 
+[English](README.en.md) · **Português**
+
 Envie PDFs, textos ou arquivos Markdown e faça perguntas. A resposta usa só o conteúdo dos arquivos e cita o trecho e a página de onde veio cada informação.
 
 ```mermaid
@@ -28,6 +30,8 @@ python -m rag indexar exemplos
 python -m rag perguntar "Qual é a garantia dos serviços?"
 ```
 
+Para usar em inglês, escolha o idioma na barra lateral ou acrescente `--idioma en` antes do comando: `python -m rag --idioma en perguntar "How long is the warranty?"`. A pasta `exemplos/en` tem um documento em inglês.
+
 **Sem `OPENAI_API_KEY`**, o projeto roda em modo demonstração: a busca compara palavras em vez de significado e a resposta é só o trecho mais parecido.
 
 ## Banco vetorial
@@ -47,7 +51,7 @@ python -m rag perguntar "Qual é a garantia dos serviços?"
 python -m avaliacao.avaliar
 ```
 
-O comando mede quantas vezes o trecho certo aparece entre os 3 primeiros (`acerto_top_3`), a posição média dele (`mrr`) e se perguntas fora do assunto são recusadas. O gabarito em `avaliacao/perguntas.json` tem só 10 perguntas sobre 2 documentos fictícios. Serve para detectar regressões, não para afirmar qualidade em documentos reais: troque pelas suas perguntas.
+O comando mede quantas vezes o trecho certo aparece entre os 3 primeiros (`acerto_top_3`), a posição média dele (`mrr`) e se perguntas fora do assunto são recusadas. O gabarito em `avaliacao/perguntas.json` tem só 10 perguntas sobre 2 documentos fictícios em português. Serve para detectar regressões, não para afirmar qualidade em documentos reais: troque pelas suas perguntas.
 
 ## Testes
 

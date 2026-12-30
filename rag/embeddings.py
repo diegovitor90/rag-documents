@@ -37,7 +37,8 @@ class EmbeddingsOpenAI:
 
 _IGNORADAS = set(
     "a o as os um uma de da do das dos e em no na nos nas para por com sem que qual quais "
-    "quanto quantos quantas como quando onde se ao aos ou ser eu meu minha the of is".split()
+    "quanto quantos quantas como quando onde se ao aos ou ser eu meu minha the of is "
+    "an are and in on for to do does it i my what when how many much which with be can".split()
 )
 
 

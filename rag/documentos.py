@@ -5,6 +5,8 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from .idiomas import ErroUsuario
+
 EXTENSOES = {".pdf", ".txt", ".md"}
 
 
@@ -19,7 +21,7 @@ class Trecho:
 def ler_paginas(caminho: Path) -> list[str]:
     extensao = caminho.suffix.lower()
     if extensao not in EXTENSOES:
-        raise ValueError(f"Formato não suportado: {extensao or caminho.name}")
+        raise ErroUsuario("formato", nome=extensao or caminho.name)
     if extensao == ".pdf":
         from pypdf import PdfReader
 
@@ -65,5 +67,5 @@ def preparar(caminho: Path, nome: str | None = None) -> list[Trecho]:
             identificador = hashlib.sha256(chave.encode()).hexdigest()[:32]
             trechos.append(Trecho(identificador, parte, fonte, pagina))
     if not trechos:
-        raise ValueError(f"Nenhum texto encontrado em {fonte}. PDF escaneado precisa de OCR.")
+        raise ErroUsuario("sem_texto", nome=fonte)
     return trechos
